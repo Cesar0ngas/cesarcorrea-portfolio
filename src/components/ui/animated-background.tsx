@@ -8,17 +8,16 @@ function sr(seed: number) {
   return x - Math.floor(x);
 }
 
+const COLORS = ['#6366f1', '#a855f7', '#818cf8', '#3b82f6', '#14b8a6', '#8b5cf6'];
+
 const PARTICLES = Array.from({ length: 20 }, (_, i) => ({
-  size: sr(i * 3) * 4 + 2,
-  top: sr(i * 3 + 1) * 100,
-  left: sr(i * 3 + 2) * 100,
-  color: [
-    '#6366f1', '#a855f7', '#818cf8',
-    '#3b82f6', '#14b8a6', '#8b5cf6',
-  ][i % 6],
-  duration: sr(i * 5) * 8 + 10,
-  delay: sr(i * 7) * 5,
-  yRange: sr(i * 11) * 25 + 15,
+  size: `${Math.round((sr(i * 3) * 4 + 2) * 100) / 100}px`,
+  top: `${Math.round(sr(i * 3 + 1) * 10000) / 100}%`,
+  left: `${Math.round(sr(i * 3 + 2) * 10000) / 100}%`,
+  color: COLORS[i % 6],
+  duration: Math.round((sr(i * 5) * 8 + 10) * 10) / 10,
+  delay: Math.round((sr(i * 7) * 5) * 10) / 10,
+  yRange: Math.round((sr(i * 11) * 25 + 15) * 10) / 10,
 }));
 
 export function GlobalBackground() {
@@ -79,8 +78,8 @@ export function GlobalBackground() {
           style={{
             width: p.size,
             height: p.size,
-            top: `${p.top}%`,
-            left: `${p.left}%`,
+            top: p.top,
+            left: p.left,
             backgroundColor: p.color,
           }}
           animate={{ y: [0, -p.yRange, 0], opacity: [0.2, 0.6, 0.2] }}

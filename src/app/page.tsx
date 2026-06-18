@@ -3,6 +3,7 @@ import HeroSection from '@/components/sections/hero';
 import AboutSection from '@/components/sections/about';
 import ProjectsSection from '@/components/sections/projects';
 import SkillsSection from '@/components/sections/skills';
+import CertificationsSection from '@/components/sections/certifications';
 import ContactSection from '@/components/sections/contact';
 import Footer from '@/components/footer';
 import { PageWrapper } from '@/components/page-wrapper';
@@ -16,6 +17,7 @@ export default function Home() {
           <HeroSection />
           <AboutSection />
           <ProjectsSection />
+          <CertificationsSection />
           <SkillsSection />
           <ContactSection />
         </main>

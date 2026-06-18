@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Briefcase, GraduationCap, Award, Building2, CalendarDays, ExternalLink } from 'lucide-react';
+import { Briefcase, GraduationCap, Building2, CalendarDays } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 const experience = [
@@ -57,21 +57,6 @@ const education = [
     degree: 'Accounting Technician',
     institution: 'CECyT 12 José María Morelos',
     period: '2018 - 2021',
-  },
-];
-
-const certifications = [
-  {
-    name: 'AWS Cloud Foundations & AWS Data Engineer',
-    issuer: 'AWS',
-    date: 'November 2024',
-    url: null,
-  },
-  {
-    name: 'IBM Data Engineering Professional Certificate',
-    issuer: 'Coursera',
-    date: 'Expected: January 2026',
-    url: null,
   },
 ];
 
@@ -180,88 +165,41 @@ const AboutSection = () => {
             </div>
           </div>
 
-          {/* Education + Certifications — narrower column */}
-          <div className="lg:col-span-2 space-y-12">
-            {/* Education */}
-            <div>
-              <motion.h3
-                initial={{ opacity: 0, x: 16 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: false }}
-                transition={{ duration: 0.4 }}
-                className="text-2xl font-bold mb-8 flex items-center gap-3"
-              >
-                <GraduationCap className="w-6 h-6 text-primary" /> Education
-              </motion.h3>
+          {/* Education — narrower column */}
+          <div className="lg:col-span-2">
+            <motion.h3
+              initial={{ opacity: 0, x: 16 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false }}
+              transition={{ duration: 0.4 }}
+              className="text-2xl font-bold mb-8 flex items-center gap-3"
+            >
+              <GraduationCap className="w-6 h-6 text-primary" /> Education
+            </motion.h3>
 
-              <div className="space-y-4">
-                {education.map((item, i) => (
-                  <motion.div
-                    key={i}
-                    custom={i}
-                    variants={fadeUp}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: false, margin: '-40px' }}
-                    className="rounded-xl border border-border/60 bg-card/60 backdrop-blur-sm p-5 hover:border-primary/40 transition-colors duration-300"
-                  >
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                        <GraduationCap className="h-4.5 w-4.5 text-primary" />
-                      </div>
-                      <div>
-                        <p className="font-semibold text-sm leading-tight">{item.degree}</p>
-                        <p className="text-xs text-muted-foreground">{item.period}</p>
-                      </div>
+            <div className="space-y-4">
+              {education.map((item, i) => (
+                <motion.div
+                  key={i}
+                  custom={i}
+                  variants={fadeUp}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: false, margin: '-40px' }}
+                  className="rounded-xl border border-border/60 bg-card/60 backdrop-blur-sm p-5 hover:border-primary/40 transition-colors duration-300"
+                >
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                      <GraduationCap className="h-4.5 w-4.5 text-primary" />
                     </div>
-                    <p className="text-sm text-foreground/70 pl-12">{item.institution}</p>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-
-            {/* Certifications */}
-            <div>
-              <motion.h3
-                initial={{ opacity: 0, x: 16 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: false }}
-                transition={{ duration: 0.4 }}
-                className="text-2xl font-bold mb-8 flex items-center gap-3"
-              >
-                <Award className="w-6 h-6 text-primary" /> Certifications
-              </motion.h3>
-
-              <div className="space-y-4">
-                {certifications.map((cert, i) => (
-                  <motion.div
-                    key={i}
-                    custom={i + 2}
-                    variants={fadeUp}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: false, margin: '-40px' }}
-                    className="rounded-xl border border-border/60 bg-card/60 backdrop-blur-sm p-5 hover:border-primary/40 transition-colors duration-300 group"
-                  >
-                    <div className="flex items-start justify-between gap-2 mb-2">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                        <Award className="h-4.5 w-4.5 text-primary" />
-                      </div>
-                      {cert.url && (
-                        <a href={cert.url} target="_blank" rel="noopener noreferrer"
-                           className="opacity-0 group-hover:opacity-100 transition-opacity">
-                          <ExternalLink className="w-4 h-4 text-muted-foreground hover:text-primary" />
-                        </a>
-                      )}
+                    <div>
+                      <p className="font-semibold text-sm leading-tight">{item.degree}</p>
+                      <p className="text-xs text-muted-foreground">{item.period}</p>
                     </div>
-                    <p className="font-semibold text-sm leading-snug mb-1">{cert.name}</p>
-                    <div className="flex items-center gap-2">
-                      <Badge variant="outline" className="text-[10px] border-primary/30 text-primary/80">{cert.issuer}</Badge>
-                      <span className="text-xs text-muted-foreground">{cert.date}</span>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
+                  </div>
+                  <p className="text-sm text-foreground/70 pl-12">{item.institution}</p>
+                </motion.div>
+              ))}
             </div>
           </div>
         </div>
