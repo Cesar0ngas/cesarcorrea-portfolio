@@ -1,3 +1,5 @@
+export const revalidate = 0;
+
 import Header from '@/components/header';
 import HeroSection from '@/components/sections/hero';
 import AboutSection from '@/components/sections/about';

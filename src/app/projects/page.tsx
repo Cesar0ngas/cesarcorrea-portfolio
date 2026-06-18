@@ -6,6 +6,7 @@ import ProjectsClient from '@/components/sections/projects-client';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
 
+export const revalidate = 0;
 export const metadata = { title: 'Projects — Cesar Correa' };
 
 export default async function ProjectsPage() {

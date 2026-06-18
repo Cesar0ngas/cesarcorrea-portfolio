@@ -6,6 +6,7 @@ import CertificationsClient from '@/components/sections/certifications-client';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
 
+export const revalidate = 0;
 export const metadata = { title: 'Certifications — Cesar Correa' };
 
 export default async function CertificationsPage() {
