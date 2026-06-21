@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/badge';
 
 const experience = [
   {
-    role: 'Data Engineer JR',
+    role: 'Solution Consultant',
     company: 'XalDigital',
     period: 'January 2026 - Present',
     current: true,
@@ -90,11 +90,16 @@ const AboutSection = () => {
           whileInView={{ opacity: 1 }}
           viewport={{ once: false }}
           transition={{ duration: 0.5, delay: 0.15 }}
-          className="text-center text-muted-foreground max-w-2xl mx-auto mb-16 leading-relaxed"
+          className="text-left md:text-justify text-muted-foreground max-w-3xl mx-auto mb-16 leading-relaxed"
         >
-          I&apos;m a Data Engineer whose journey began analyzing socio-economic patterns with Python and has evolved into building
-          production systems that process millions of records daily — from real-time Kafka streams to orchestrated ETL workflows on AWS.
-          My focus: automate, optimize, and deliver measurable impact.
+          Data Engineer with 2+ years of experience designing and deploying production-grade systems on AWS. I specialize in
+          building the infrastructure that makes data reliable and actionable — real-time ingestion pipelines, automated ETL
+          workflows, REST APIs, and cloud-native architectures.
+          <br /><br />
+          My stack centers around Python and AWS services like ECS, S3, and DynamoDB. I&apos;m comfortable across the full data
+          lifecycle: from raw extraction to transformation, storage, and delivery.
+          <br /><br />
+          I&apos;m currently open to remote or international opportunities where I can work on complex data problems at scale.
         </motion.p>
 
         <div className="grid lg:grid-cols-5 gap-12">

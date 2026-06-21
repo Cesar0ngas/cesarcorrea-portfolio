@@ -9,7 +9,6 @@ import { ArrowDown, MapPin } from 'lucide-react';
 const ROLES = [
   'Data Engineer',
   'Cloud Architect',
-  'API Developer',
   'Pipeline Builder',
 ];
 
@@ -56,10 +55,10 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-10"
+          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs sm:text-sm font-medium mb-6 text-center"
         >
           <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-          Currently @ XalDigital — Data Engineer JR
+          Currently @ XalDigital — Solution Consultant
         </motion.div>
 
         {/* Name */}
@@ -67,7 +66,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.4 }}
-          className="text-6xl md:text-8xl lg:text-9xl font-extrabold tracking-tight mb-6 font-headline leading-none"
+          className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-extrabold tracking-tight mb-4 font-headline leading-none"
         >
           <span className="bg-gradient-to-br from-white via-white to-white/50 bg-clip-text text-transparent">
             César
@@ -82,7 +81,7 @@ const HeroSection = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.7 }}
-          className="h-10 mb-6 flex items-center justify-center"
+          className="h-9 mb-6 flex items-center justify-center"
         >
           <p className="text-xl md:text-2xl text-muted-foreground font-mono tracking-wide">
             {role}
@@ -95,10 +94,10 @@ const HeroSection = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.9 }}
-          className="text-base md:text-lg text-foreground/50 max-w-xl mx-auto mb-10 leading-relaxed"
+          className="text-base md:text-lg text-foreground/50 max-w-lg mx-auto mb-8 leading-relaxed text-center md:text-justify"
         >
-          Building scalable data pipelines and real-time solutions with Python & AWS.
-          Turning raw data into measurable business impact.
+          Building scalable data pipelines and real-time systems with Python & AWS.
+          Turning raw data into reliable infrastructure and measurable business impact.
         </motion.p>
 
         {/* CTAs */}
@@ -106,7 +105,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center"
+          className="flex flex-col sm:flex-row gap-3 justify-center mb-8"
         >
           <Button
             asChild
@@ -130,7 +129,7 @@ const HeroSection = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2 }}
-          className="flex items-center justify-center gap-1.5 mt-10 text-xs text-muted-foreground/40"
+          className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground/40"
         >
           <MapPin className="h-3 w-3" />
           México · Open to remote
