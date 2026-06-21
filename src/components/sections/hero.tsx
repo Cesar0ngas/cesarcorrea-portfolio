@@ -1,10 +1,11 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowDown, MapPin } from 'lucide-react';
+import { ArrowDown, MapPin, Download } from 'lucide-react';
 
 const ROLES = [
   'Data Engineer',
@@ -50,6 +51,18 @@ const HeroSection = () => {
         transition={{ duration: 0.8, ease: 'easeOut' }}
         className="relative z-10 max-w-4xl mx-auto"
       >
+        {/* Avatar */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="flex justify-center mb-6"
+        >
+          <div className="relative w-24 h-24 rounded-full ring-2 ring-primary/40 ring-offset-4 ring-offset-background overflow-hidden shadow-[0_0_30px_rgba(99,102,241,0.3)]">
+            <Image src="/yo.jpeg" alt="César Correa" fill className="object-cover" />
+          </div>
+        </motion.div>
+
         {/* Status badge */}
         <motion.div
           initial={{ opacity: 0, y: -12 }}
@@ -121,6 +134,16 @@ const HeroSection = () => {
             className="border-border/50 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300"
           >
             <Link href="#contact">Contact Me</Link>
+          </Button>
+          <Button
+            asChild
+            size="lg"
+            variant="outline"
+            className="border-border/50 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300"
+          >
+            <a href="/cv-cesar-correa.pdf" download>
+              <Download className="mr-2 h-4 w-4" /> Download CV
+            </a>
           </Button>
         </motion.div>
 
