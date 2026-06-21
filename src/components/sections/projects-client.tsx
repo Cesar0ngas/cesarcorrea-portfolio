@@ -40,7 +40,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
   const period = formatPeriod(project.start_date, project.end_date);
 
   return (
-    <Card className="overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col">
+    <Card className="overflow-hidden flex flex-col transition-all duration-300 hover:border-primary/40 hover:shadow-[0_0_30px_rgba(99,102,241,0.12)]">
       {/* Image — only shown when set */}
       {project.image_url && (
         <div className="relative h-36 w-full overflow-hidden">
@@ -142,7 +142,10 @@ export default function ProjectsClient({ projects, showViewAll }: { projects: Pr
   return (
     <section id="projects" className="relative py-20 md:py-32 overflow-hidden">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-4 font-headline">My Work</h2>
+        <div className="text-center mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold font-headline mb-3">My Work</h2>
+          <div className="w-12 h-0.5 bg-gradient-to-r from-primary to-violet-400 rounded-full mx-auto" />
+        </div>
         <p className="text-center text-muted-foreground mb-10 max-w-xl mx-auto">
           A collection of projects across data engineering, analytics, security, and full-stack development.
         </p>

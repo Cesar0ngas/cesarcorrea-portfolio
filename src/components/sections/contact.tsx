@@ -59,41 +59,45 @@ const ContactSection = () => {
   return (
     <section id="contact" className="relative py-20 md:py-32 overflow-hidden">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 font-headline">Get In Touch</h2>
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold font-headline mb-3">Get In Touch</h2>
+          <div className="w-12 h-0.5 bg-gradient-to-r from-primary to-violet-400 rounded-full mx-auto" />
+        </div>
         <div className="grid md:grid-cols-2 gap-12 items-start">
           <div className="space-y-6">
-             <h3 className="text-2xl font-semibold">Contact Information</h3>
-             <p className="text-muted-foreground">
-                Have a project in mind or want to discuss data engineering opportunities? Feel free to reach out through the form or contact me directly.
-             </p>
-             <div className="space-y-4">
-                <div className="flex items-center gap-4">
-                    <Mail className="w-5 h-5 text-primary" />
-                    <a href="mailto:cescor.0503@gmail.com" className="hover:text-primary">cescor.0503@gmail.com</a>
-                </div>
-                <div className="flex items-center gap-4">
-                    <Phone className="w-5 h-5 text-primary" />
-                    <a href="tel:+525545793120" className="hover:text-primary">+52 55 45 79 31 20</a>
-                </div>
-                <div className="flex items-center gap-4">
-                    <MapPin className="w-5 h-5 text-primary" />
-                    <span>Edo. Méx | CDMX | Mérida</span>
-                </div>
-                <div className="flex items-center gap-4">
-                    <Github className="w-5 h-5 text-primary" />
-                    <a href="https://github.com/Cesar0ngas" target="_blank" rel="noopener noreferrer" className="hover:text-primary">
-                      github.com/Cesar0ngas
+            <h3 className="text-2xl font-semibold">Contact Information</h3>
+            <p className="text-muted-foreground leading-relaxed">
+              Have a project in mind or want to discuss data engineering opportunities? Feel free to reach out through the form or contact me directly.
+            </p>
+            <div className="space-y-3">
+              {[
+                { icon: Mail, label: 'cescor.0503@gmail.com', href: 'mailto:cescor.0503@gmail.com' },
+                { icon: Phone, label: '+52 55 45 79 31 20', href: 'tel:+525545793120' },
+                { icon: MapPin, label: 'Edo. Méx | CDMX | Mérida', href: null },
+                { icon: Github, label: 'github.com/Cesar0ngas', href: 'https://github.com/Cesar0ngas' },
+                { icon: Linkedin, label: 'LinkedIn Profile', href: 'https://linkedin.com/in/cesarcorreacastro' },
+              ].map(({ icon: Icon, label, href }) => (
+                <div key={label} className="flex items-center gap-4 group">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-card/60 group-hover:border-primary/40 group-hover:bg-primary/10 transition-all duration-200">
+                    <Icon className="w-4 h-4 text-primary" />
+                  </div>
+                  {href ? (
+                    <a
+                      href={href}
+                      target={href.startsWith('http') ? '_blank' : undefined}
+                      rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      className="text-foreground/70 hover:text-primary transition-colors text-sm"
+                    >
+                      {label}
                     </a>
+                  ) : (
+                    <span className="text-foreground/70 text-sm">{label}</span>
+                  )}
                 </div>
-                <div className="flex items-center gap-4">
-                    <Linkedin className="w-5 h-5 text-primary" />
-                    <a href="https://linkedin.com/in/cesarcorreacastro" target="_blank" rel="noopener noreferrer" className="hover:text-primary">
-                      LinkedIn Profile
-                    </a>
-                </div>
-             </div>
+              ))}
+            </div>
           </div>
-          <Card className="shadow-lg">
+          <Card className="transition-all duration-300 hover:border-primary/40 hover:shadow-[0_0_30px_rgba(99,102,241,0.12)]">
             <CardHeader>
               <CardTitle>Send a Message</CardTitle>
               <CardDescription>I&apos;ll get back to you as soon as possible.</CardDescription>

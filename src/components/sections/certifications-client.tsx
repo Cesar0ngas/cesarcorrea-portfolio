@@ -27,7 +27,7 @@ const CertCard = ({ cert }: { cert: Certification }) => {
   const Icon = config.icon;
 
   return (
-    <Card className="overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col">
+    <Card className="overflow-hidden flex flex-col transition-all duration-300 hover:border-primary/40 hover:shadow-[0_0_30px_rgba(99,102,241,0.12)]">
       <div className="flex items-center justify-center h-32 bg-muted/30 border-b border-border/40">
         {cert.badge_url ? (
           <div className="relative w-20 h-20">
@@ -80,15 +80,16 @@ export default function CertificationsClient({
   return (
     <section id="certifications" className="relative py-20 md:py-32 overflow-hidden">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <motion.h2
+        <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false }}
           transition={{ duration: 0.5 }}
-          className="text-3xl md:text-4xl font-bold text-center mb-4 font-headline"
+          className="text-center mb-4"
         >
-          Certifications
-        </motion.h2>
+          <h2 className="text-3xl md:text-4xl font-bold font-headline mb-3">Certifications</h2>
+          <div className="w-12 h-0.5 bg-gradient-to-r from-primary to-violet-400 rounded-full mx-auto" />
+        </motion.div>
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}

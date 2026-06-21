@@ -74,15 +74,16 @@ const AboutSection = () => {
     <section id="about" className="relative py-20 md:py-32 overflow-hidden">
 
       <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <motion.h2
+        <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false }}
           transition={{ duration: 0.5 }}
-          className="text-3xl md:text-4xl font-bold text-center mb-4 font-headline"
+          className="text-center mb-4"
         >
-          About Me
-        </motion.h2>
+          <h2 className="text-3xl md:text-4xl font-bold font-headline mb-3">About Me</h2>
+          <div className="w-12 h-0.5 bg-gradient-to-r from-primary to-violet-400 rounded-full mx-auto" />
+        </motion.div>
 
         <motion.p
           initial={{ opacity: 0 }}

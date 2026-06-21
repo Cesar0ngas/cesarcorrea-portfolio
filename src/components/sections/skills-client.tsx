@@ -51,15 +51,16 @@ export default function SkillsClient({ skills }: { skills: Skill[] }) {
   return (
     <section id="skills" className="relative py-20 md:py-32 overflow-hidden">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <motion.h2
+        <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false }}
           transition={{ duration: 0.5 }}
-          className="text-3xl md:text-4xl font-bold text-center mb-4 font-headline"
+          className="text-center mb-4"
         >
-          My Skills
-        </motion.h2>
+          <h2 className="text-3xl md:text-4xl font-bold font-headline mb-3">My Skills</h2>
+          <div className="w-12 h-0.5 bg-gradient-to-r from-primary to-violet-400 rounded-full mx-auto" />
+        </motion.div>
         <motion.p
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -79,7 +80,7 @@ export default function SkillsClient({ skills }: { skills: Skill[] }) {
               viewport={{ once: false, margin: '-40px' }}
               transition={{ duration: 0.4, delay: i * 0.07 }}
             >
-              <Card className="h-full bg-card/60 backdrop-blur-sm border-border/60 hover:border-primary/40 transition-colors duration-300">
+              <Card className="h-full bg-card/60 backdrop-blur-sm border-border/60 transition-all duration-300 hover:border-primary/40 hover:shadow-[0_0_30px_rgba(99,102,241,0.12)]">
                 <CardContent className="p-5">
                   <div className="flex items-center gap-2 mb-3">
                     <span className="text-lg leading-none">{CATEGORY_ICONS[cat as SkillCategory]}</span>
